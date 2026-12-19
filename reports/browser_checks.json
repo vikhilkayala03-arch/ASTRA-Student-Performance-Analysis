@@ -1,0 +1,20 @@
+{
+  "browser": "ChatGPT in-app browser",
+  "date": "2026-12-18",
+  "passed": true,
+  "checks": [
+    "Desktop visual inspection",
+    "390px mobile viewport with no horizontal page overflow",
+    "All six chart images loaded",
+    "Mathematics/MS filter: 46 matching rows",
+    "Eight SQL choices and bound parameters displayed",
+    "Empty-state search",
+    "Actual filtered CSV download independently checked: 46 rows",
+    "Animation pause control",
+    "Restored full population of 1044 records",
+    "No browser console errors observed"
+  ],
+  "limitations": [
+    "Standalone Playwright launch was unavailable in this environment; browser checks used the connected in-app browser."
+  ]
+}

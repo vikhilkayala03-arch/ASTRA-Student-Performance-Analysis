@@ -1,0 +1,160 @@
+{
+  "subjects": [
+    {
+      "subject": "Mathematics",
+      "records": 395,
+      "mean_grade": 10.42,
+      "passed_records": 265,
+      "pass_percent": 67.09,
+      "mean_absences": 5.71
+    },
+    {
+      "subject": "Portuguese",
+      "records": 649,
+      "mean_grade": 11.91,
+      "passed_records": 549,
+      "pass_percent": 84.59,
+      "mean_absences": 3.66
+    }
+  ],
+  "bands": [
+    {
+      "absence_band": "0",
+      "records": 359,
+      "mean_grade": 10.89,
+      "pass_percent": 76.6
+    },
+    {
+      "absence_band": "1-5",
+      "records": 368,
+      "mean_grade": 11.91,
+      "pass_percent": 83.42
+    },
+    {
+      "absence_band": "6-10",
+      "records": 202,
+      "mean_grade": 11.67,
+      "pass_percent": 78.71
+    },
+    {
+      "absence_band": "11+",
+      "records": 115,
+      "mean_grade": 10.37,
+      "pass_percent": 63.48
+    }
+  ],
+  "progress": [
+    {
+      "subject": "Mathematics",
+      "period_1": 10.91,
+      "period_2": 10.71,
+      "final_grade": 10.42,
+      "mean_change": -0.49
+    },
+    {
+      "subject": "Portuguese",
+      "period_1": 11.4,
+      "period_2": 11.57,
+      "final_grade": 11.91,
+      "mean_change": 0.51
+    }
+  ],
+  "histogram": {
+    "Mathematics": [
+      38,
+      0,
+      0,
+      0,
+      1,
+      7,
+      15,
+      9,
+      32,
+      28,
+      56,
+      47,
+      31,
+      31,
+      27,
+      33,
+      16,
+      6,
+      12,
+      5,
+      1
+    ],
+    "Portuguese": [
+      15,
+      1,
+      0,
+      0,
+      0,
+      1,
+      3,
+      10,
+      35,
+      35,
+      97,
+      104,
+      72,
+      82,
+      63,
+      49,
+      36,
+      29,
+      15,
+      2,
+      0
+    ]
+  },
+  "correlation": {
+    "G1": {
+      "G1": 1,
+      "G2": 0.8587,
+      "G3": 0.8091,
+      "absences": -0.0924,
+      "studytime": 0.2113,
+      "failures": -0.3742
+    },
+    "G2": {
+      "G1": 0.8587,
+      "G2": 1,
+      "G3": 0.9107,
+      "absences": -0.0893,
+      "studytime": 0.1832,
+      "failures": -0.3772
+    },
+    "G3": {
+      "G1": 0.8091,
+      "G2": 0.9107,
+      "G3": 1,
+      "absences": -0.0457,
+      "studytime": 0.1616,
+      "failures": -0.3831
+    },
+    "absences": {
+      "G1": -0.0924,
+      "G2": -0.0893,
+      "G3": -0.0457,
+      "absences": 1,
+      "studytime": -0.0756,
+      "failures": 0.1
+    },
+    "studytime": {
+      "G1": 0.2113,
+      "G2": 0.1832,
+      "G3": 0.1616,
+      "absences": -0.0756,
+      "studytime": 1,
+      "failures": -0.152
+    },
+    "failures": {
+      "G1": -0.3742,
+      "G2": -0.3772,
+      "G3": -0.3831,
+      "absences": 0.1,
+      "studytime": -0.152,
+      "failures": 1
+    }
+  }
+}

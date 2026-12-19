@@ -1,0 +1,51 @@
+{
+  "source": "https://archive.ics.uci.edu/dataset/320/student+performance",
+  "download_url": "https://archive.ics.uci.edu/static/public/320/student+performance.zip",
+  "retrieved_date": "2026-12-18",
+  "license": "CC BY 4.0",
+  "sha256": {
+    "student-mat.csv": "e47f9ee225e1ee6e69b7564e6dac7123e80b8486677fe111f351964cef5dec80",
+    "student-por.csv": "a7594a11d7771c0efe1a740824e0e833da9c4cad07c39a9766a874575563fb3f"
+  },
+  "analysis_unit": "student-course record, not unique person",
+  "subjects": {
+    "Mathematics": {
+      "input_rows": 395,
+      "missing_cells_before": 0,
+      "normalized_cells": 0,
+      "exact_duplicates_removed": 0,
+      "invalid_or_missing_critical_rows_removed": 0,
+      "imputed_cells": {
+        "age": 0,
+        "studytime": 0,
+        "failures": 0
+      },
+      "output_rows": 395,
+      "missing_cells_after": 0,
+      "absence_iqr_upper_fence": 20.0,
+      "absence_outliers_retained": 15,
+      "zero_final_grades_retained": 38
+    },
+    "Portuguese": {
+      "input_rows": 649,
+      "missing_cells_before": 0,
+      "normalized_cells": 0,
+      "exact_duplicates_removed": 0,
+      "invalid_or_missing_critical_rows_removed": 0,
+      "imputed_cells": {
+        "age": 0,
+        "studytime": 0,
+        "failures": 0
+      },
+      "output_rows": 649,
+      "missing_cells_after": 0,
+      "absence_iqr_upper_fence": 15.0,
+      "absence_outliers_retained": 21,
+      "zero_final_grades_retained": 15
+    }
+  },
+  "total_cleaned_records": 1044,
+  "pass_threshold": "G3 >= 10 out of 20",
+  "attendance": "Recorded absence counts. Total class days unavailable. No attendance percentage calculated.",
+  "database_integrity": "ok"
+}

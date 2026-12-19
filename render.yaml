@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: astra-student-analysis
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: HOST
+        value: 0.0.0.0
+      - key: MPLCONFIGDIR
+        value: /tmp/matplotlib

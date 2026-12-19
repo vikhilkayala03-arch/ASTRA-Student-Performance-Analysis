@@ -1,0 +1,19 @@
+ASTRA — Student Performance and Attendance Analysis System
+
+1. Extract the entire ZIP. Do not launch from inside the ZIP viewer.
+2. Install Python 3.12 if you do not have it.
+3. On Windows, double-click start_windows.bat in this folder.
+4. Open http://127.0.0.1:8000 in your browser.
+5. Leave the terminal open while using the project. Ctrl+C stops it.
+
+The first run needs internet access to install dependencies.
+The database and original UCI data are included.
+
+Read README.md for setup, tests, source attribution and results.
+Open presentation/Student_Performance_Analysis.pptx for the slides.
+Replace all four team-name and roll-number placeholders before submission.
+See docs/DEPLOYMENT.md to host the project and obtain your own working URL.
+No public deployment URL has been created or verified.
+
+Attendance is represented by real absence counts. The source does not
+provide total class days, so no attendance percentage is invented.

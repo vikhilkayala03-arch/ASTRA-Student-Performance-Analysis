@@ -1,0 +1,481 @@
+[
+  {
+    "id": "01_subject_summary",
+    "title": "Subject performance",
+    "sql": "WITH filtered AS (SELECT * FROM course_records)\nSELECT subject, COUNT(*) AS records, ROUND(AVG(G3),2) AS mean_grade,\n SUM(passed) AS passed_records, ROUND(100.0*AVG(passed),2) AS pass_percent,\n ROUND(AVG(absences),2) AS mean_absences\nFROM filtered GROUP BY subject ORDER BY subject;\n",
+    "parameters": [],
+    "columns": [
+      "subject",
+      "records",
+      "mean_grade",
+      "passed_records",
+      "pass_percent",
+      "mean_absences"
+    ],
+    "rows": [
+      {
+        "subject": "Mathematics",
+        "records": 395,
+        "mean_grade": 10.42,
+        "passed_records": 265,
+        "pass_percent": 67.09,
+        "mean_absences": 5.71
+      },
+      {
+        "subject": "Portuguese",
+        "records": 649,
+        "mean_grade": 11.91,
+        "passed_records": 549,
+        "pass_percent": 84.59,
+        "mean_absences": 3.66
+      }
+    ]
+  },
+  {
+    "id": "02_absence_bands",
+    "title": "Absence bands",
+    "sql": "WITH filtered AS (SELECT * FROM course_records)\nSELECT absence_band, COUNT(*) AS records, ROUND(AVG(G3),2) AS mean_grade,\n ROUND(100.0*AVG(passed),2) AS pass_percent\nFROM filtered GROUP BY absence_band\nORDER BY CASE absence_band WHEN '0' THEN 0 WHEN '1-5' THEN 1 WHEN '6-10' THEN 2 ELSE 3 END;\n",
+    "parameters": [],
+    "columns": [
+      "absence_band",
+      "records",
+      "mean_grade",
+      "pass_percent"
+    ],
+    "rows": [
+      {
+        "absence_band": "0",
+        "records": 359,
+        "mean_grade": 10.89,
+        "pass_percent": 76.6
+      },
+      {
+        "absence_band": "1-5",
+        "records": 368,
+        "mean_grade": 11.91,
+        "pass_percent": 83.42
+      },
+      {
+        "absence_band": "6-10",
+        "records": 202,
+        "mean_grade": 11.67,
+        "pass_percent": 78.71
+      },
+      {
+        "absence_band": "11+",
+        "records": 115,
+        "mean_grade": 10.37,
+        "pass_percent": 63.48
+      }
+    ]
+  },
+  {
+    "id": "03_school_comparison",
+    "title": "Schools and subjects",
+    "sql": "WITH filtered AS (SELECT * FROM course_records)\nSELECT school, subject, COUNT(*) AS records, ROUND(AVG(G3),2) AS mean_grade,\n ROUND(100.0*AVG(passed),2) AS pass_percent\nFROM filtered GROUP BY school,subject ORDER BY school,subject;\n",
+    "parameters": [],
+    "columns": [
+      "school",
+      "subject",
+      "records",
+      "mean_grade",
+      "pass_percent"
+    ],
+    "rows": [
+      {
+        "school": "GP",
+        "subject": "Mathematics",
+        "records": 349,
+        "mean_grade": 10.49,
+        "pass_percent": 67.62
+      },
+      {
+        "school": "GP",
+        "subject": "Portuguese",
+        "records": 423,
+        "mean_grade": 12.58,
+        "pass_percent": 92.43
+      },
+      {
+        "school": "MS",
+        "subject": "Mathematics",
+        "records": 46,
+        "mean_grade": 9.85,
+        "pass_percent": 63.04
+      },
+      {
+        "school": "MS",
+        "subject": "Portuguese",
+        "records": 226,
+        "mean_grade": 10.65,
+        "pass_percent": 69.91
+      }
+    ]
+  },
+  {
+    "id": "04_study_time",
+    "title": "Weekly study time",
+    "sql": "WITH filtered AS (SELECT * FROM course_records)\nSELECT studytime AS studytime_code, COUNT(*) AS records, ROUND(AVG(G3),2) AS mean_grade,\n ROUND(100.0*AVG(passed),2) AS pass_percent\nFROM filtered GROUP BY studytime ORDER BY studytime;\n",
+    "parameters": [],
+    "columns": [
+      "studytime_code",
+      "records",
+      "mean_grade",
+      "pass_percent"
+    ],
+    "rows": [
+      {
+        "studytime_code": 1,
+        "records": 317,
+        "mean_grade": 10.58,
+        "pass_percent": 72.56
+      },
+      {
+        "studytime_code": 2,
+        "records": 503,
+        "mean_grade": 11.34,
+        "pass_percent": 77.93
+      },
+      {
+        "studytime_code": 3,
+        "records": 162,
+        "mean_grade": 12.49,
+        "pass_percent": 85.8
+      },
+      {
+        "studytime_code": 4,
+        "records": 62,
+        "mean_grade": 12.27,
+        "pass_percent": 85.48
+      }
+    ]
+  },
+  {
+    "id": "05_support_review",
+    "title": "Support review shortlist",
+    "sql": "WITH filtered AS (SELECT * FROM course_records)\n-- Retrospective descriptive shortlist, not a prediction or automated decision.\nSELECT record_id,subject,school,G3,absences,grade_change\nFROM filtered WHERE G3 < 10 AND absences > 10\nORDER BY G3 ASC,absences DESC,record_id LIMIT 20;\n",
+    "parameters": [],
+    "columns": [
+      "record_id",
+      "subject",
+      "school",
+      "G3",
+      "absences",
+      "grade_change"
+    ],
+    "rows": [
+      {
+        "record_id": "MAT-0217",
+        "subject": "Mathematics",
+        "school": "GP",
+        "G3": 4,
+        "absences": 22,
+        "grade_change": -2
+      },
+      {
+        "record_id": "MAT-0019",
+        "subject": "Mathematics",
+        "school": "GP",
+        "G3": 5,
+        "absences": 16,
+        "grade_change": -1
+      },
+      {
+        "record_id": "MAT-0101",
+        "subject": "Mathematics",
+        "school": "GP",
+        "G3": 5,
+        "absences": 14,
+        "grade_change": -2
+      },
+      {
+        "record_id": "MAT-0374",
+        "subject": "Mathematics",
+        "school": "MS",
+        "G3": 5,
+        "absences": 14,
+        "grade_change": -1
+      },
+      {
+        "record_id": "MAT-0385",
+        "subject": "Mathematics",
+        "school": "MS",
+        "G3": 5,
+        "absences": 14,
+        "grade_change": -1
+      },
+      {
+        "record_id": "MAT-0080",
+        "subject": "Mathematics",
+        "school": "GP",
+        "G3": 5,
+        "absences": 12,
+        "grade_change": 0
+      },
+      {
+        "record_id": "POR-0280",
+        "subject": "Portuguese",
+        "school": "GP",
+        "G3": 5,
+        "absences": 12,
+        "grade_change": -2
+      },
+      {
+        "record_id": "MAT-0104",
+        "subject": "Mathematics",
+        "school": "GP",
+        "G3": 6,
+        "absences": 26,
+        "grade_change": -1
+      },
+      {
+        "record_id": "POR-0156",
+        "subject": "Portuguese",
+        "school": "GP",
+        "G3": 6,
+        "absences": 22,
+        "grade_change": -3
+      },
+      {
+        "record_id": "MAT-0204",
+        "subject": "Mathematics",
+        "school": "GP",
+        "G3": 6,
+        "absences": 18,
+        "grade_change": -1
+      },
+      {
+        "record_id": "MAT-0235",
+        "subject": "Mathematics",
+        "school": "GP",
+        "G3": 6,
+        "absences": 18,
+        "grade_change": -3
+      },
+      {
+        "record_id": "MAT-0090",
+        "subject": "Mathematics",
+        "school": "GP",
+        "G3": 7,
+        "absences": 18,
+        "grade_change": -1
+      },
+      {
+        "record_id": "MAT-0226",
+        "subject": "Mathematics",
+        "school": "GP",
+        "G3": 7,
+        "absences": 16,
+        "grade_change": -2
+      },
+      {
+        "record_id": "POR-0256",
+        "subject": "Portuguese",
+        "school": "GP",
+        "G3": 7,
+        "absences": 14,
+        "grade_change": -1
+      },
+      {
+        "record_id": "POR-0501",
+        "subject": "Portuguese",
+        "school": "MS",
+        "G3": 7,
+        "absences": 12,
+        "grade_change": 1
+      },
+      {
+        "record_id": "MAT-0184",
+        "subject": "Mathematics",
+        "school": "GP",
+        "G3": 8,
+        "absences": 56,
+        "grade_change": -1
+      },
+      {
+        "record_id": "MAT-0308",
+        "subject": "Mathematics",
+        "school": "GP",
+        "G3": 8,
+        "absences": 38,
+        "grade_change": 0
+      },
+      {
+        "record_id": "MAT-0281",
+        "subject": "Mathematics",
+        "school": "GP",
+        "G3": 8,
+        "absences": 30,
+        "grade_change": 0
+      },
+      {
+        "record_id": "POR-0257",
+        "subject": "Portuguese",
+        "school": "GP",
+        "G3": 8,
+        "absences": 26,
+        "grade_change": 1
+      },
+      {
+        "record_id": "MAT-0119",
+        "subject": "Mathematics",
+        "school": "GP",
+        "G3": 8,
+        "absences": 20,
+        "grade_change": -1
+      }
+    ]
+  },
+  {
+    "id": "06_grade_progress",
+    "title": "Grade progression",
+    "sql": "WITH filtered AS (SELECT * FROM course_records)\nSELECT subject, ROUND(AVG(G1),2) AS period_1, ROUND(AVG(G2),2) AS period_2,\n ROUND(AVG(G3),2) AS final_grade, ROUND(AVG(grade_change),2) AS mean_change\nFROM filtered GROUP BY subject ORDER BY subject;\n",
+    "parameters": [],
+    "columns": [
+      "subject",
+      "period_1",
+      "period_2",
+      "final_grade",
+      "mean_change"
+    ],
+    "rows": [
+      {
+        "subject": "Mathematics",
+        "period_1": 10.91,
+        "period_2": 10.71,
+        "final_grade": 10.42,
+        "mean_change": -0.49
+      },
+      {
+        "subject": "Portuguese",
+        "period_1": 11.4,
+        "period_2": 11.57,
+        "final_grade": 11.91,
+        "mean_change": 0.51
+      }
+    ]
+  },
+  {
+    "id": "07_top_records",
+    "title": "Top course records",
+    "sql": "WITH filtered AS (SELECT * FROM course_records)\nSELECT record_id,subject,school,G3,absences\nFROM filtered ORDER BY G3 DESC,absences ASC,record_id LIMIT 10;\n",
+    "parameters": [],
+    "columns": [
+      "record_id",
+      "subject",
+      "school",
+      "G3",
+      "absences"
+    ],
+    "rows": [
+      {
+        "record_id": "MAT-0048",
+        "subject": "Mathematics",
+        "school": "GP",
+        "G3": 20,
+        "absences": 4
+      },
+      {
+        "record_id": "MAT-0009",
+        "subject": "Mathematics",
+        "school": "GP",
+        "G3": 19,
+        "absences": 0
+      },
+      {
+        "record_id": "MAT-0375",
+        "subject": "Mathematics",
+        "school": "MS",
+        "G3": 19,
+        "absences": 0
+      },
+      {
+        "record_id": "POR-0339",
+        "subject": "Portuguese",
+        "school": "GP",
+        "G3": 19,
+        "absences": 0
+      },
+      {
+        "record_id": "POR-0637",
+        "subject": "Portuguese",
+        "school": "MS",
+        "G3": 19,
+        "absences": 4
+      },
+      {
+        "record_id": "MAT-0287",
+        "subject": "Mathematics",
+        "school": "GP",
+        "G3": 19,
+        "absences": 5
+      },
+      {
+        "record_id": "MAT-0111",
+        "subject": "Mathematics",
+        "school": "GP",
+        "G3": 19,
+        "absences": 6
+      },
+      {
+        "record_id": "MAT-0114",
+        "subject": "Mathematics",
+        "school": "GP",
+        "G3": 19,
+        "absences": 10
+      },
+      {
+        "record_id": "MAT-0105",
+        "subject": "Mathematics",
+        "school": "GP",
+        "G3": 18,
+        "absences": 0
+      },
+      {
+        "record_id": "MAT-0304",
+        "subject": "Mathematics",
+        "school": "GP",
+        "G3": 18,
+        "absences": 0
+      }
+    ]
+  },
+  {
+    "id": "08_previous_failures",
+    "title": "Previous failures",
+    "sql": "WITH filtered AS (SELECT * FROM course_records)\nSELECT failures AS previous_failures, COUNT(*) AS records,\n ROUND(AVG(G3),2) AS mean_grade, ROUND(100.0*AVG(passed),2) AS pass_percent\nFROM filtered GROUP BY failures ORDER BY failures;\n",
+    "parameters": [],
+    "columns": [
+      "previous_failures",
+      "records",
+      "mean_grade",
+      "pass_percent"
+    ],
+    "rows": [
+      {
+        "previous_failures": 0,
+        "records": 861,
+        "mean_grade": 12.05,
+        "pass_percent": 85.02
+      },
+      {
+        "previous_failures": 1,
+        "records": 120,
+        "mean_grade": 8.43,
+        "pass_percent": 51.67
+      },
+      {
+        "previous_failures": 2,
+        "records": 33,
+        "mean_grade": 7.48,
+        "pass_percent": 33.33
+      },
+      {
+        "previous_failures": 3,
+        "records": 30,
+        "mean_grade": 6.8,
+        "pass_percent": 30.0
+      }
+    ]
+  }
+]
